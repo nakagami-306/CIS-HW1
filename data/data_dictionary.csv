@@ -1,0 +1,29 @@
+Field Name,Description,Data Type,Constraints,Example
+unique_key,ID for the service request (each one is different),TEXT,NOT NULL / UNIQUE,68655326
+created_date,When the request was first opened,DATETIME,NOT NULL,2026-04-14T02:33:29.000
+closed_date,When it got closed (blank if still open),DATETIME,NULLABLE,2026-04-15T10:00:00.000
+agency,Short code for the agency that handled it,TEXT,NOT NULL,DSNY
+agency_name,Full agency name,TEXT,NOT NULL,Department of Sanitation
+complaint_type,General category like Noise or Graffiti,TEXT,NOT NULL,Graffiti
+descriptor,More specific info about the complaint,TEXT,NULLABLE,Graffiti
+descriptor_2,Even more detail if available,TEXT,NULLABLE,N/A
+location_type,What kind of place it happened at,TEXT,NULLABLE,Store/Commercial
+incident_zip,ZIP code,TEXT,NULLABLE,11223
+incident_address,Street address,TEXT,NULLABLE,1997 MCDONALD AVENUE
+street_name,Just the street name part,TEXT,NULLABLE,MCDONALD AVENUE
+cross_street_1,Nearby cross street,TEXT,NULLABLE,76 STREET
+cross_street_2,Other nearby cross street,TEXT,NULLABLE,77 STREET
+address_type,Whether it's an exact address or intersection etc.,TEXT,NULLABLE,ADDRESS
+city,City name,TEXT,NULLABLE,BROOKLYN
+facility_type,Type of city facility if there is one,TEXT,NULLABLE,N/A
+status,Open / Closed / Pending etc.,TEXT,NOT NULL,Open
+due_date,When the agency is supposed to have an update by,DATETIME,NULLABLE,2026-05-14T02:33:29.000
+resolution_description,What the agency did about it (or plans to do),TEXT,NULLABLE,The graffiti has been scheduled to be removed.
+resolution_action_updated_date,Last time the agency updated this request,DATETIME,NULLABLE,2026-04-14T02:33:29.000
+community_board,Community board district number,TEXT,NULLABLE,15 BROOKLYN
+borough,Which borough (Manhattan / Brooklyn / Queens / Bronx / Staten Island),TEXT,NULLABLE,BROOKLYN
+open_data_channel_type,How the request was submitted (phone / online / mobile),TEXT,NOT NULL,ONLINE
+park_facility_name,Park name if it happened at a park,TEXT,NULLABLE,Unspecified
+park_borough,Borough of the park,TEXT,NULLABLE,BROOKLYN
+latitude,Lat coordinate,DECIMAL(10 8),NULLABLE,40.60389270
+longitude,Long coordinate,DECIMAL(11 8),NULLABLE,-73.97222708

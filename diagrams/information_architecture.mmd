@@ -1,0 +1,60 @@
+flowchart TB
+    subgraph DataSource["Data Source"]
+        API["NYC Open Data<br/>SODA API<br/>(311 Service Requests)"]
+    end
+
+    subgraph Ingestion["Data Ingestion Layer"]
+        FETCH["Python ETL Script<br/>(fetch_data.py)"]
+    end
+
+    subgraph Processing["Data Processing Layer"]
+        CLEAN["Data Cleaning<br/>& Validation"]
+        TRANSFORM["Data Transformation<br/>(Dimensional Modeling)"]
+    end
+
+    subgraph Storage["Data Storage Layer"]
+        STAGING["Staging Area<br/>(CSV Files)"]
+        DW["Data Warehouse<br/>(PostgreSQL)"]
+    end
+
+    subgraph DWSchema["Data Warehouse Schema (Star Schema)"]
+        FACT["fact_service_request"]
+        DIM1["dim_date"]
+        DIM2["dim_agency"]
+        DIM3["dim_complaint"]
+        DIM4["dim_location"]
+        DIM5["dim_channel"]
+        DIM6["dim_status"]
+    end
+
+    subgraph UserInteraction["User Interaction Flow"]
+        direction LR
+        ADMIN["DW Admin<br/>(Read/Write)"]
+        ANALYST["Data Analyst<br/>(Read Only)"]
+        VIEWER["Stakeholder<br/>(View Reports)"]
+    end
+
+    subgraph Access["Access Layer"]
+        CLIENT["DB Client<br/>(DataGrip / DbSchema)"]
+        DASH["Dashboards<br/>& Reports"]
+    end
+
+    API --> FETCH
+    FETCH --> STAGING
+    STAGING --> CLEAN
+    CLEAN --> TRANSFORM
+    TRANSFORM --> DW
+    DW --> FACT
+    FACT --- DIM1
+    FACT --- DIM2
+    FACT --- DIM3
+    FACT --- DIM4
+    FACT --- DIM5
+    FACT --- DIM6
+    DW --> CLIENT
+    DW --> DASH
+    CLIENT --> ADMIN
+    CLIENT --> ANALYST
+    DASH --> ANALYST
+    DASH --> VIEWER
+    ADMIN -- "Load / Update<br/>Data" --> DW

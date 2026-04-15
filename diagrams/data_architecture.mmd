@@ -1,0 +1,45 @@
+flowchart LR
+    subgraph Source["Source System"]
+        SODA["NYC Open Data<br/>SODA API"]
+    end
+
+    subgraph Extract["Extract"]
+        PY["Python Script<br/>REST API Calls<br/>(JSON → CSV)"]
+    end
+
+    subgraph Stage["Staging"]
+        CSV["Raw CSV<br/>(data/ directory)"]
+    end
+
+    subgraph Transform["Transform"]
+        CLEAN["Clean &amp; Validate<br/>- Remove nulls<br/>- Parse dates<br/>- Standardize text"]
+        MODEL["Dimensional Transform<br/>- Generate surrogate keys<br/>- Build dimensions<br/>- Calculate measures"]
+    end
+
+    subgraph Load["Load"]
+        DW["Data Warehouse<br/>(PostgreSQL)"]
+    end
+
+    subgraph Schema["Star Schema"]
+        direction TB
+        F["fact_service_request"]
+        D1["dim_date"]
+        D2["dim_agency"]
+        D3["dim_complaint"]
+        D4["dim_location"]
+        D5["dim_channel"]
+        D6["dim_status"]
+        D1 --- F
+        D2 --- F
+        D3 --- F
+        F --- D4
+        F --- D5
+        F --- D6
+    end
+
+    SODA --> PY
+    PY --> CSV
+    CSV --> CLEAN
+    CLEAN --> MODEL
+    MODEL --> DW
+    DW --> Schema

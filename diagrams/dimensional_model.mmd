@@ -1,0 +1,74 @@
+erDiagram
+    fact_service_request {
+        INT sr_key PK
+        VARCHAR unique_key
+        INT created_date_key FK
+        INT closed_date_key FK
+        INT due_date_key FK
+        INT agency_key FK
+        INT complaint_key FK
+        INT location_key FK
+        INT channel_key FK
+        INT status_key FK
+        DECIMAL response_time_hours
+        BOOLEAN is_overdue
+    }
+
+    dim_date {
+        INT date_key PK
+        DATE full_date
+        INT year
+        INT quarter
+        INT month
+        VARCHAR month_name
+        INT week_of_year
+        INT day_of_month
+        INT day_of_week
+        VARCHAR day_name
+        BOOLEAN is_weekend
+    }
+
+    dim_agency {
+        INT agency_key PK
+        VARCHAR agency_code
+        VARCHAR agency_name
+    }
+
+    dim_complaint {
+        INT complaint_key PK
+        VARCHAR complaint_type
+        VARCHAR descriptor
+        VARCHAR descriptor_2
+    }
+
+    dim_location {
+        INT location_key PK
+        VARCHAR incident_zip
+        VARCHAR incident_address
+        VARCHAR street_name
+        VARCHAR city
+        VARCHAR borough
+        VARCHAR community_board
+        DECIMAL latitude
+        DECIMAL longitude
+    }
+
+    dim_channel {
+        INT channel_key PK
+        VARCHAR channel_type
+    }
+
+    dim_status {
+        INT status_key PK
+        VARCHAR status
+        VARCHAR resolution_description
+    }
+
+    fact_service_request ||--o{ dim_date : "created_date_key"
+    fact_service_request ||--o{ dim_date : "closed_date_key"
+    fact_service_request ||--o{ dim_date : "due_date_key"
+    fact_service_request ||--o{ dim_agency : "agency_key"
+    fact_service_request ||--o{ dim_complaint : "complaint_key"
+    fact_service_request ||--o{ dim_location : "location_key"
+    fact_service_request ||--o{ dim_channel : "channel_key"
+    fact_service_request ||--o{ dim_status : "status_key"
